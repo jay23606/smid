@@ -7,9 +7,7 @@ use anyhow::Result;
 
 use crate::backend::ObjectStore;
 
-pub use smid_eval::{
-    FailureCapture, KernelDiffReport, KernelMismatch, MismatchSample, Reproducer,
-};
+pub use smid_eval::{FailureCapture, KernelDiffReport, KernelMismatch, MismatchSample, Reproducer};
 
 /// Helper that writes the full capture bundle to object storage.
 pub struct FailureStore<S: ObjectStore> {
