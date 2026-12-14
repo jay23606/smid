@@ -116,6 +116,7 @@ impl<S: ObjectStore> FailureStore<S> {
 mod tests {
     use super::*;
     use crate::backend::InMemoryObjectStore;
+    use chrono::Utc;
 
     fn capture() -> FailureCapture {
         FailureCapture {
