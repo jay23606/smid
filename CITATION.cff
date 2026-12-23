@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use smid, please cite it as below."
+type: software
+title: "smid"
+abstract: "Opinionated Rust research libraries that compile a known LLM deployment (pinned checkpoint, workload and GPU target) into an immutable, content-addressed .smid bundle under an exact-quality contract, with a paired same-host evaluation protocol against a tuned general runtime. The best retained result is a negative one: 0.356x tuned vLLM throughput on one NVIDIA L4 for Qwen2.5-7B at batch 8."
+authors:
+  - family-names: Sarkar
+    given-names: Dipankar
+    orcid: "https://orcid.org/0000-0001-5431-6367"
+  - name: "Skelf Labs"
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/skelf-labs/smid"
+keywords:
+  - LLM inference
+  - ahead-of-time compilation
+  - CUDA
+  - exactness
+  - benchmarking
+  - negative results
+  - Rust

@@ -1,0 +1,37 @@
+name: Feature or research idea
+description: Propose a change, a new check, or a research question.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        smid is a set of opinionated research libraries, not a serving product. Proposals that sharpen exactness, auditability or measurement honesty fit best. Read docs/ECOSYSTEM.md and docs/GOALS.md first.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem or question, and who it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change, and where in the code (paths are welcome).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How would we know it worked?
+      description: A test, a paired measurement, or a check. Speed claims need paired, same-host evidence (docs/EVALUATION.md).
+  - type: checkboxes
+    id: review-bar
+    attributes:
+      label: Review bar
+      description: Tick any that apply; these need explicit review (CONTRIBUTING.md).
+      options:
+        - label: Changes the `.smid` archive schema or capability manifests
+        - label: Changes exact or approximate semantics
+        - label: Changes the evaluation protocol
+        - label: Moves lab or provider code into the default build

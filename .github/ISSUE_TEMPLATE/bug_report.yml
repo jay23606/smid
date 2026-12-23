@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in smid is broken or gives a wrong result.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please don't report security problems here: see SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What went wrong, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The exact commands, and the crate or `smid-lab` subcommand involved. A failing test is ideal.
+      placeholder: |
+        cargo test -p smid-eval suites
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or logs
+      description: Paste as-is; it is rendered as code. Redact any keys or bucket names.
+      render: text
+  - type: input
+    id: commit
+    attributes:
+      label: smid commit
+      description: Output of `git rev-parse --short HEAD`.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, CPU, `rustc --version`, and GPU / driver / CUDA version if a GPU path is involved.
+      placeholder: "Ubuntu 24.04, x86_64, rustc 1.97.1, no GPU"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Libraries (crates/)
+        - Optional lab (ops/)
+        - Evaluation or benchmark results
+        - Docs
+        - Not sure
+    validations:
+      required: true

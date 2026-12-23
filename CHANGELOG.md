@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No versions have been tagged yet. The current state of the repository:
+## [0.1.0] - 2026-12-23
+
+First tagged release, as a GitHub release only. Nothing is published to
+crates.io; use a git dependency
+([#11](https://github.com/skelf-labs/smid/issues/11)).
 
 ### Added
 
@@ -17,12 +21,30 @@ No versions have been tagged yet. The current state of the repository:
   `smid-codegen-cpu`, `smid-runtime`, `smid-eval` and `smid-bench`.
 - Exact-by-default selection with fail-closed capability manifests.
 - Paired, same-host evaluation contract against pinned vLLM, with retained
-  results published in `docs/STATUS.md`.
+  results published in `docs/STATUS.md`. The best retained result is 0.356×
+  tuned vLLM on one NVIDIA L4 (Qwen2.5-7B, batch 8), a negative result.
 - Policy-gated split-K decode and fused QKV tile paths for low-M batches.
 - Optional `ops/` lab (`smid-lab`, `smid-storage`, `smid-orchestrate`,
   `vastai-client`) for paid GPU reproduction campaigns, kept out of the
   default build.
 - Component tests that check layers against a CPU reference; the default
   members test on CPU without a GPU.
+- `CLAIMS.md`, a ledger linking every number in the README and docs to its run
+  journal in git history.
+- `CITATION.cff`, `CODE_OF_CONDUCT.md`, issue forms, a pull request template,
+  and a "Where to start" section in `CONTRIBUTING.md`.
+- README sections: headline result with receipt, "Try it on a CPU", "What
+  doesn't work yet" and a repo map.
 
-[Unreleased]: https://github.com/local-llm-net/smid/commits/main
+### Changed
+
+- The project moved to the [Skelf Labs](https://github.com/skelf-labs)
+  organisation. Repository, homepage and badge links point at
+  `github.com/skelf-labs/smid`; workspace `authors` is now "Skelf Labs
+  contributors".
+- Security reports go through GitHub private vulnerability reporting only.
+- Dependabot now sends grouped monthly updates for Cargo, Docker and GitHub
+  Actions.
+
+[Unreleased]: https://github.com/skelf-labs/smid/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/skelf-labs/smid/releases/tag/v0.1.0
