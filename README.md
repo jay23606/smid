@@ -1,11 +1,44 @@
-# Smid
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="smid" width="120" height="120">
+</p>
 
-[![CI](https://github.com/local-llm-net/smid/actions/workflows/ci.yml/badge.svg)](https://github.com/local-llm-net/smid/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/local-llm-net/smid)](LICENSE)
+<h1 align="center">smid</h1>
 
-**Docs:** [docs/](https://github.com/local-llm-net/smid/tree/main/docs) ·
-**GitHub:** [local-llm-net/smid](https://github.com/local-llm-net/smid) ·
-**Website:** [local-llm.net](https://www.local-llm.net) (project site coming soon)
+<p align="center">
+  <strong>Compile one known LLM deployment into a sealed, checkable bundle, and measure it honestly against vLLM.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/skelf-labs/smid/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/skelf-labs/smid/ci.yml?branch=main&style=flat-square&logo=github" alt="CI"></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/skelf-labs/smid"><img src="https://img.shields.io/ossf-scorecard/github.com/skelf-labs/smid?style=flat-square&label=scorecard" alt="OpenSSF Scorecard"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="docs/README.md"><b>Docs</b></a> •
+  <a href="docs/STATUS.md">Evidence</a> •
+  <a href="CLAIMS.md">Claims</a> •
+  <a href="https://github.com/skelf-labs/smid/issues">Issues</a> •
+  <a href="https://github.com/skelf-labs/smid/discussions">Discussions</a> •
+  <a href="https://github.com/skelf-labs">Skelf Labs</a>
+</p>
+
+---
+
+## Headline result
+
+On one NVIDIA L4 with Qwen2.5-7B-Instruct and the `throughput-batch-8`
+workload, the best retained exact smid bundle reaches **0.356×** the throughput
+of pinned, tuned vLLM 0.25.1 at matched quality (36.09 vs 101.37 tok/s, MMLU
+sentinel 100 / 100). That is a negative result: it falsifies the project's
+original ≥1.7× gate, and it is published as such.
+Receipt: run journal
+[`750386cc`](https://github.com/skelf-labs/smid/blob/2044e41/progress/runs/2026-08-12T1045-750386cc-25a4-474b-9005-fa9fa22bee61.md)
+and the three-sample median in
+[`splitk-policy-graduation`](https://github.com/skelf-labs/smid/blob/2044e41/progress/iterations/2026-08-14T0040-splitk-policy-graduation.md)
+(both in git history at `2044e41`); every number is listed in
+[CLAIMS.md](CLAIMS.md). The GPU runs needed a rented L4, so they cannot be
+re-run on a CPU; the CPU unit tests can.
 
 **Opinionated research libraries** for compiling a *known* LLM deployment —
 pinned checkpoint, workload envelope, and GPU target — into an immutable
@@ -15,11 +48,6 @@ Smid is **not** a commercial inference engine and **not** a drop-in vLLM
 replacement. General runtimes already own serving. What this repository
 offers the ecosystem is a set of **defensible opinions** and the crates that
 embody them.
-
-> Best retained same-host result (Qwen2.5-7B / NVIDIA L4 /
-> `throughput-batch-8`): **≈0.356×** pinned tuned vLLM, matched exact quality.  
-> That falsifies the old “≥1.7× product gate.” It does not erase the
-> measurement discipline or the library boundaries.
 
 Retained paired evidence (from [docs/STATUS.md](docs/STATUS.md); same host,
 exact-quality protocol):
@@ -117,6 +145,56 @@ cargo run -p smid-lab -- --help
 
 Details: [ops/README.md](ops/README.md).
 
+## Try it on a CPU
+
+No GPU, CUDA toolkit or model file is needed for the libraries and their tests:
+
+```bash
+git clone https://github.com/skelf-labs/smid.git && cd smid
+cargo test        # rustup installs the pinned toolchain (rust-toolchain.toml) on first run
+```
+
+On a 24-core machine the first build and test run took about 3 minutes. The
+unit tests (`cargo test --lib`) report 432 passed, 0 failed, 7 ignored, as in
+the screenshot above; the 7 ignored tests need CUDA.
+
+## What doesn't work yet
+
+- **smid is slower than vLLM.** The best retained ratio is 0.356× tuned vLLM on
+  the one protocol it was built for (L4, Qwen2.5-7B, batch 8). About a 4.8× gap
+  to the old 1.7× gate is unexplained; see the open questions in
+  [docs/STATUS.md](docs/STATUS.md).
+- **One model, one GPU.** The retained evidence covers Qwen2.5-7B-Instruct on
+  an NVIDIA L4 only. Nothing else has paired evidence.
+- **Safetensors only.** `smid-ingest` returns "not yet implemented" for GGUF
+  and PyTorch checkpoints (`crates/smid-ingest/src/pipeline.rs`), although the
+  crate description mentions GGUF.
+- **Two eval suites are stubs.** `run_hellaswag` and `run_gsm8k` in
+  `crates/smid-eval/src/suites.rs` return `Ok(0.0)` rather than an error
+  ([#13](https://github.com/skelf-labs/smid/issues/13)).
+- **GPU evidence cannot be re-run from a CPU.** The paired numbers came from
+  rented L4 hosts through the optional `ops/` lab, and the run journals now live
+  in git history rather than the working tree
+  ([progress/README.md](progress/README.md)).
+- **No crates on crates.io and no stable API.** Use a git dependency; the
+  `.smid` schema may still change
+  ([#11](https://github.com/skelf-labs/smid/issues/11)).
+- The workspace declares `rust-version = "1.79"`, but only the pinned 1.97.1
+  toolchain is tested.
+
+## Repo map
+
+| Path | What it is |
+|---|---|
+| `crates/` | The research libraries (the default build): IR, ingest, cache, analysis, algorithms, selection, CPU and CUDA codegen, runtime, eval, bench, component tests |
+| `ops/` | Optional lab, excluded from the default build: `smid-lab` CLI, campaign orchestration, object storage, vast.ai client, `xtask`, campaign YAML |
+| `docs/` | Positioning, goals, status and evidence, architecture, evaluation contract, ADRs |
+| `docs/assets/`, `docs/images/` | Logo and README screenshots |
+| `progress/` | Pointer to the run and iteration journals archived in git history |
+| `scripts/` | Tiny synthetic checkpoint generator, HF reference dumps, progress tooling |
+| `CLAIMS.md` | Every number in the README and docs, with its evidence file |
+| `Dockerfile.build` | Builds the Linux `smid-lab` binary used on rented GPU hosts |
+
 ## Documentation
 
 | Doc | Contents |
@@ -131,39 +209,16 @@ Details: [ops/README.md](ops/README.md).
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE), [CONTRIBUTING](CONTRIBUTING.md),
-and [SECURITY](SECURITY.md).
+Copyright 2026 the Skelf Labs contributors. Licensed under the Apache License
+2.0; see [LICENSE](LICENSE). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+Security reports: [SECURITY.md](SECURITY.md).
 
-## Which local-llm.net project should I use?
+## Citing
 
-| If you want to... | Use |
-|---|---|
-| Run local models today: a production server and in-process bindings, backed by llama.cpp | [mullama](https://github.com/local-llm-net/mullama) |
-| Run many model architectures in pure Rust | [unillm](https://github.com/local-llm-net/unillm) |
-| Understand GPU serving, with every inference step an inspectable micro-op | [rullur](https://github.com/local-llm-net/rullur) |
-| Measure honestly: evaluation methodology and AOT-compiled deployment bundles | [smid](https://github.com/local-llm-net/smid) |
-| Run GGUF models from .NET | [llmdot](https://github.com/local-llm-net/llmdot) |
-| Run models on-device in a Flutter / mobile app | [llamafu](https://github.com/local-llm-net/llamafu) |
-| Use a desktop app to chat with local models and your documents | [clowd](https://github.com/local-llm-net/clowd) |
-| Explore an experiment: LLM inference in a bare-metal unikernel | [cllm](https://github.com/local-llm-net/cllm) |
-| Learn how LLMs work by building one | [zigllm](https://github.com/local-llm-net/zigllm) |
+If you use smid in research, please cite it with [CITATION.cff](CITATION.cff).
 
 ---
 
-## Part of the local-llm.net stack
-
-**[local-llm.net](https://www.local-llm.net)** builds open-source LLM inference for every language and every device — *LLM inference, everywhere.* This project is one of nine:
-
-| Project | Language | What it does |
-|---|---|---|
-| [mullama](https://github.com/local-llm-net/mullama) | Python · Node · Go · PHP · Rust · C | Local LLM runtime & server, drop-in Ollama alternative |
-| [unillm](https://github.com/local-llm-net/unillm) | Rust | Modular pure-Rust inference runtime, 47 architectures implemented (LLaMA validated with real weights) |
-| [llamafu](https://github.com/local-llm-net/llamafu) | Dart / Flutter | On-device inference for mobile apps |
-| [llmdot](https://github.com/local-llm-net/llmdot) | C# / .NET | Local GGUF inference for the .NET ecosystem |
-| [cllm](https://github.com/local-llm-net/cllm) | C | Bare-metal unikernel — boots and serves HTTP; linking inference in is in progress |
-| [zigllm](https://github.com/local-llm-net/zigllm) | Zig | Learn LLMs by building one, from tensors to text |
-| [clowd](https://github.com/local-llm-net/clowd) | Rust / Tauri | CPU-first desktop AI assistant with document RAG and MCP tools |
-| [rullur](https://github.com/local-llm-net/rullur) | Rust | Transparent inference engine, every step an inspectable micro-op |
-| smid **(this project)** | Rust | Compile a known LLM deployment into an immutable .smid bundle |
-
-[www.local-llm.net](https://www.local-llm.net) · docs.local-llm.net (coming soon) · [github.com/local-llm-net](https://github.com/local-llm-net)
+<p align="center">
+  <sub>A public release from <a href="https://github.com/skelf-labs">Skelf Labs</a>, an open-research AI lab based in Scotland.</sub>
+</p>

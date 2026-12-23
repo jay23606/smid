@@ -6,10 +6,12 @@ harness as **untrusted for production** until you have audited them yourself.
 
 ## Reporting
 
-Please report security issues privately through GitHub:
-**[Report a vulnerability](https://github.com/local-llm-net/smid/security/advisories/new)**
-(Security tab → "Report a vulnerability"). You can also write to
-**hello@neul-labs.com**. Include:
+Please do not open a public issue for a security problem.
+
+Report it privately through GitHub's private vulnerability reporting: go to
+the [Security tab](https://github.com/skelf-labs/smid/security) and choose
+**Report a vulnerability**, or open
+<https://github.com/skelf-labs/smid/security/advisories/new> directly. Include:
 
 - affected revision (git SHA)
 - impact description
@@ -17,6 +19,13 @@ Please report security issues privately through GitHub:
 
 Do not open a public GitHub issue for credential leaks, remote code execution,
 or provider-account takeover paths until a fix or disclosure plan exists.
+
+We will acknowledge the report, keep you updated while we work on a fix, and
+credit you in the advisory unless you ask us not to.
+
+## Supported versions
+
+Security fixes go into the latest release and `main`.
 
 ## Notes
 

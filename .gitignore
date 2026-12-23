@@ -58,6 +58,7 @@ secrets/
 
 # Profiling artifacts
 *.svg
+!docs/assets/*.svg
 *.profraw
 flamegraph.svg
 perf.data*

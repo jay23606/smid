@@ -12,9 +12,17 @@ Prefer work that:
 
 over new product surface, provider sprawl, or unmeasured speed claims.
 
-This file covers what is specific to smid. For claiming issues, the
-Contributors team, mentorship and the code of conduct, see the
-[org-wide contributing guide](https://github.com/local-llm-net/.github/blob/main/CONTRIBUTING.md).
+By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+Contributions are accepted under the project's [Apache-2.0 licence](LICENSE).
+
+## Where to start
+
+- The [good first issues](https://github.com/skelf-labs/smid/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+  are small, CPU-only and say exactly which files and lines to look at.
+- [Help wanted](https://github.com/skelf-labs/smid/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+  issues are bigger, and some are open research questions.
+- Comment on an issue to claim it, and it's yours. If you're unsure where to
+  begin, ask in [Discussions](https://github.com/skelf-labs/smid/discussions).
 
 ## Dev setup
 
@@ -31,7 +39,7 @@ You need:
   `scripts/gen-tiny-llama.py` to make a tiny synthetic checkpoint.
 
 ```bash
-git clone https://github.com/local-llm-net/smid.git
+git clone https://github.com/skelf-labs/smid.git
 cd smid
 ```
 
@@ -109,8 +117,8 @@ the issue to claim it first.
   `SmidBinaryArchive::parse` in `crates/smid-ir/src/binary.rs`. `proptest` is
   already a dev-dependency.
 
-The [roadmap board](https://github.com/orgs/local-llm-net/projects/1) has the
-rest.
+The [good first issue list](https://github.com/skelf-labs/smid/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+has the rest.
 
 ## How to test a change
 
@@ -148,9 +156,15 @@ Smid is faster than a baseline without retained paired evidence
 
 ## Everything else
 
-Claiming issues, becoming a member of the Contributors team, mentorship,
-design discussions and the code of conduct are covered in the
-[org-wide contributing guide](https://github.com/local-llm-net/.github/blob/main/CONTRIBUTING.md).
+- **Claiming an issue:** comment on it. If there's no activity for two weeks,
+  it's open again.
+- **Design discussions:** use [Discussions](https://github.com/skelf-labs/smid/discussions)
+  (Ideas) before a large change, especially anything on the review bar above.
+- **Changelog:** add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+- **Claims:** a change that adds or changes a number in the README or `docs/`
+  also adds or updates its row in [CLAIMS.md](CLAIMS.md).
+- **Conduct:** the [Code of Conduct](CODE_OF_CONDUCT.md) applies everywhere in
+  this project.
 
 ## Releasing
 
